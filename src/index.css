@@ -1,0 +1,331 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Smart Waste Monitoring System - IoT Dashboard Design System */
+
+@layer base {
+  :root {
+    --background: 222 47% 6%;
+    --foreground: 210 40% 96%;
+
+    --card: 222 47% 8%;
+    --card-foreground: 210 40% 96%;
+
+    --popover: 222 47% 8%;
+    --popover-foreground: 210 40% 96%;
+
+    --primary: 174 72% 45%;
+    --primary-foreground: 222 47% 6%;
+
+    --secondary: 222 47% 12%;
+    --secondary-foreground: 210 40% 90%;
+
+    --muted: 222 47% 14%;
+    --muted-foreground: 215 20% 55%;
+
+    --accent: 174 72% 35%;
+    --accent-foreground: 210 40% 98%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 222 47% 16%;
+    --input: 222 47% 16%;
+    --ring: 174 72% 45%;
+
+    --radius: 0.75rem;
+
+    /* Status Colors */
+    --status-green: 142 71% 45%;
+    --status-green-glow: 142 71% 45%;
+    --status-yellow: 45 93% 47%;
+    --status-yellow-glow: 45 93% 47%;
+    --status-red: 0 84% 60%;
+    --status-red-glow: 0 84% 60%;
+    --status-online: 142 71% 45%;
+    --status-offline: 0 84% 60%;
+
+    /* Dashboard specific */
+    --dashboard-gradient-start: 174 72% 45%;
+    --dashboard-gradient-end: 199 89% 48%;
+    --card-glow: 174 72% 45%;
+    --chart-1: 174 72% 45%;
+    --chart-2: 199 89% 48%;
+    --chart-3: 142 71% 45%;
+    --chart-4: 45 93% 47%;
+    --chart-5: 0 84% 60%;
+
+    --sidebar-background: 222 47% 5%;
+    --sidebar-foreground: 210 40% 90%;
+    --sidebar-primary: 174 72% 45%;
+    --sidebar-primary-foreground: 222 47% 6%;
+    --sidebar-accent: 222 47% 10%;
+    --sidebar-accent-foreground: 210 40% 90%;
+    --sidebar-border: 222 47% 12%;
+    --sidebar-ring: 174 72% 45%;
+  }
+
+  .light {
+    --background: 210 40% 98%;
+    --foreground: 222 47% 11%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 222 47% 11%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 47% 11%;
+
+    --primary: 174 72% 40%;
+    --primary-foreground: 210 40% 98%;
+
+    --secondary: 210 40% 96%;
+    --secondary-foreground: 222 47% 11%;
+
+    --muted: 210 40% 94%;
+    --muted-foreground: 215 20% 40%;
+
+    --accent: 174 72% 90%;
+    --accent-foreground: 174 72% 25%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 214 32% 91%;
+    --input: 214 32% 91%;
+    --ring: 174 72% 40%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+}
+
+@layer components {
+  /* Status indicator with glow effect */
+  .status-indicator {
+    @apply relative rounded-full;
+  }
+
+  .status-indicator::after {
+    content: '';
+    @apply absolute inset-0 rounded-full animate-pulse;
+  }
+
+  .status-online {
+    @apply bg-[hsl(var(--status-green))];
+    box-shadow: 0 0 12px hsl(var(--status-green-glow) / 0.6);
+  }
+
+  .status-offline {
+    @apply bg-[hsl(var(--status-red))];
+    box-shadow: 0 0 12px hsl(var(--status-red-glow) / 0.6);
+  }
+
+  /* Fill level colors */
+  .fill-level-green {
+    @apply text-[hsl(var(--status-green))];
+  }
+
+  .fill-level-yellow {
+    @apply text-[hsl(var(--status-yellow))];
+  }
+
+  .fill-level-red {
+    @apply text-[hsl(var(--status-red))];
+  }
+
+  .fill-bg-green {
+    background: linear-gradient(135deg, hsl(var(--status-green)), hsl(var(--status-green) / 0.7));
+  }
+
+  .fill-bg-yellow {
+    background: linear-gradient(135deg, hsl(var(--status-yellow)), hsl(var(--status-yellow) / 0.7));
+  }
+
+  .fill-bg-red {
+    background: linear-gradient(135deg, hsl(var(--status-red)), hsl(var(--status-red) / 0.7));
+  }
+
+  /* Dashboard cards with glow */
+  .dashboard-card {
+    @apply relative overflow-hidden rounded-xl border border-border bg-card p-6;
+    transition: all 0.3s ease;
+  }
+
+  .dashboard-card:hover {
+    @apply border-primary/30;
+    box-shadow: 0 0 30px hsl(var(--card-glow) / 0.1);
+  }
+
+  .dashboard-card-gradient {
+    @apply relative overflow-hidden rounded-xl p-6 text-primary-foreground;
+    background: linear-gradient(135deg, hsl(var(--dashboard-gradient-start)), hsl(var(--dashboard-gradient-end)));
+  }
+
+  /* Stat card */
+  .stat-card {
+    @apply dashboard-card flex flex-col gap-2;
+  }
+
+  .stat-card-icon {
+    @apply flex h-12 w-12 items-center justify-center rounded-lg bg-primary/10 text-primary;
+  }
+
+  .stat-card-value {
+    @apply text-3xl font-bold tracking-tight;
+  }
+
+  .stat-card-label {
+    @apply text-sm text-muted-foreground;
+  }
+
+  /* Circular gauge */
+  .gauge-container {
+    @apply relative flex items-center justify-center;
+  }
+
+  .gauge-circle {
+    transform: rotate(-90deg);
+  }
+
+  .gauge-background {
+    @apply stroke-muted;
+  }
+
+  .gauge-fill {
+    transition: stroke-dashoffset 0.5s ease-in-out;
+  }
+
+  .gauge-fill-green {
+    stroke: hsl(var(--status-green));
+    filter: drop-shadow(0 0 6px hsl(var(--status-green) / 0.5));
+  }
+
+  .gauge-fill-yellow {
+    stroke: hsl(var(--status-yellow));
+    filter: drop-shadow(0 0 6px hsl(var(--status-yellow) / 0.5));
+  }
+
+  .gauge-fill-red {
+    stroke: hsl(var(--status-red));
+    filter: drop-shadow(0 0 6px hsl(var(--status-red) / 0.5));
+  }
+
+  /* Alert banner */
+  .alert-banner {
+    @apply flex items-center gap-3 rounded-lg border p-4;
+  }
+
+  .alert-banner-warning {
+    @apply border-[hsl(var(--status-yellow)/0.3)] bg-[hsl(var(--status-yellow)/0.1)] text-[hsl(var(--status-yellow))];
+  }
+
+  .alert-banner-critical {
+    @apply border-[hsl(var(--status-red)/0.3)] bg-[hsl(var(--status-red)/0.1)] text-[hsl(var(--status-red))];
+    animation: pulse-critical 2s infinite;
+  }
+
+  @keyframes pulse-critical {
+    0%, 100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0.8;
+    }
+  }
+
+  /* Floor card */
+  .floor-card {
+    @apply dashboard-card cursor-pointer;
+  }
+
+  .floor-card:hover {
+    @apply -translate-y-1;
+  }
+
+  /* Dustbin card */
+  .dustbin-card {
+    @apply dashboard-card flex flex-col items-center gap-4 p-4;
+  }
+
+  .dustbin-card-critical {
+    @apply border-[hsl(var(--status-red)/0.5)];
+    box-shadow: 0 0 20px hsl(var(--status-red) / 0.2);
+  }
+
+  /* Login form */
+  .login-container {
+    @apply relative min-h-screen flex items-center justify-center overflow-hidden;
+    background: radial-gradient(ellipse at top, hsl(var(--primary) / 0.15), transparent 50%),
+                radial-gradient(ellipse at bottom right, hsl(var(--chart-2) / 0.1), transparent 50%),
+                hsl(var(--background));
+  }
+
+  .login-card {
+    @apply relative z-10 w-full max-w-md rounded-2xl border border-border bg-card/80 p-8 backdrop-blur-xl;
+    box-shadow: 0 25px 50px -12px hsl(var(--primary) / 0.15);
+  }
+
+  /* Scrollbar styling */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-muted/30 rounded-full;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-muted-foreground/30 rounded-full;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-muted-foreground/50;
+  }
+}
+
+@layer utilities {
+  .text-gradient {
+    @apply bg-clip-text text-transparent;
+    background-image: linear-gradient(135deg, hsl(var(--dashboard-gradient-start)), hsl(var(--dashboard-gradient-end)));
+  }
+
+  .animate-fade-in {
+    animation: fadeIn 0.5s ease-out;
+  }
+
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .animate-slide-up {
+    animation: slideUp 0.4s ease-out;
+  }
+
+  @keyframes slideUp {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
